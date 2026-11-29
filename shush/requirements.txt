@@ -1,0 +1,10 @@
+# Shush itself is a Rust app: its dependencies live in Cargo.toml.
+# Python is optional and only needed for the items below.
+
+# Developer tooling: regenerates the logo, icons and README banner
+#   python assets/make_logo.py
+Pillow>=10.0
+
+# The reference accent-conversion sidecar (sidecar/sidecar_server.py) uses only
+# the Python standard library. A real model will add its own requirements
+# (for example torch); see docs/accent-conversion.md.

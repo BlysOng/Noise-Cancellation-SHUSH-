@@ -1,0 +1,27 @@
+[package]
+name = "shush"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+readme = "README.md"
+description = "Real-time microphone noise cancellation for Windows (RNNoise + virtual audio cable)"
+
+[dependencies]
+cpal = "0.15"                                            # WASAPI audio I/O
+nnnoiseless = { version = "0.5", default-features = false } # pure-Rust RNNoise port
+ringbuf = "0.4"                                          # lock-free audio queues
+eframe = "0.29"                                          # egui desktop shell (single exe, no webview)
+anyhow = "1"
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = "0.19"                                       # system-tray icon + menu
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"                                      # embeds the exe icon
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
