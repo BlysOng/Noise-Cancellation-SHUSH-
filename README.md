@@ -24,7 +24,7 @@ audio is stored.
 - **Remembers your settings** and can start hidden with Windows
 - **Minimalist dark interface** with setup warnings that catch common mistakes
 - **Accent conversion (experimental)**: plumbing for an external model, see
-  [docs/accent-conversion.md](docs/accent-conversion.md)
+  [shush/docs/accent-conversion.md](docs/accent-conversion.md)
 
 ## How it works
 
